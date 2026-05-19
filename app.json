@@ -26,6 +26,12 @@
     "plugins": [
       "expo-router",
       [
+        "expo-share-intent",
+        {
+          "customScheme": "neostash"
+        }
+      ],
+      [
         "expo-splash-screen",
         {
           "backgroundColor": "#208AEF",

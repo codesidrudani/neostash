@@ -1,56 +1,63 @@
-# Welcome to your Expo app 👋
+# NeoStash
 
-This is an [Expo](https://expo.dev) project created with [`create-expo-app`](https://www.npmjs.com/package/create-expo-app).
+A mood-based content organizer where each "Mood" acts like a personalized home feed — mixing YouTube videos, images, voice notes, and links in one curated space.
 
-## Get started
+NeoStash provides a premium, dark-mode first aesthetic where users can save content on the go and receive intelligent AI recommendations based on what they curate.
 
-1. Install dependencies
+## Features
 
-   ```bash
-   npm install
-   ```
+- **Mood Feeds:** Create distinct visual spaces (Moods) for different interests (e.g., "DSA Grind", "Late Night Vibes").
+- **Dynamic Theming:** Each Mood dictates the UI accent color of its own feed.
+- **Deep Linking / Share Extension:** Instantly save content (YouTube videos, images, links) from anywhere on your phone natively into NeoStash using the iOS Share Sheet or Android Intent.
+- **AI Recommendations:** Automatically categorizes shared content and suggests new YouTube videos based on a Mood's existing library.
 
-2. Start the app
+## Tech Stack
 
-   ```bash
-   npx expo start
-   ```
+- **Frontend:** React Native (Expo Managed Workflow) using Expo Router for navigation.
+- **Backend / Database:** Supabase (PostgreSQL) for Auth, Database, and Storage.
+- **Serverless Logic:** Supabase Edge Functions (Deno) for interacting with the YouTube Data API and OpenAI/Claude.
+- **Styling:** Standard React Native `StyleSheet` with a custom dark-mode token system.
+- **Share Extension:** `expo-share-intent` for seamless native sharing support.
 
-In the output, you'll find options to open the app in a
+## Getting Started
 
-- [development build](https://docs.expo.dev/develop/development-builds/introduction/)
-- [Android emulator](https://docs.expo.dev/workflow/android-studio-emulator/)
-- [iOS simulator](https://docs.expo.dev/workflow/ios-simulator/)
-- [Expo Go](https://expo.dev/go), a limited sandbox for trying out app development with Expo
+### Prerequisites
+- Node.js (v18+)
+- Yarn or npm
+- [Supabase CLI](https://supabase.com/docs/guides/cli) installed locally (`brew install supabase/tap/supabase` on Mac)
+- Expo CLI
 
-You can start developing by editing the files inside the **app** directory. This project uses [file-based routing](https://docs.expo.dev/router/introduction).
+### 1. Supabase Local Setup
 
-## Get a fresh project
-
-When you're ready, run:
+This project uses local Supabase for development so you don't need a cloud project to get started.
 
 ```bash
-npm run reset-project
+# Initialize and start the local Supabase instance
+npx supabase start
+
+# The initial schema migration (Moods, ContentItems, AIRecommendations) is already included.
+# Once started, your local API URL and anon key will be printed in the terminal.
 ```
 
-This command will move the starter code to the **app-example** directory and create a blank **app** directory where you can start developing.
+### 2. Run the App
 
-### Other setup steps
+```bash
+# Install dependencies
+yarn install
 
-- To set up ESLint for linting, run `npx expo lint`, or follow our guide on ["Using ESLint and Prettier"](https://docs.expo.dev/guides/using-eslint/)
-- If you'd like to set up unit testing, follow our guide on ["Unit Testing with Jest"](https://docs.expo.dev/develop/unit-testing/)
-- Learn more about the TypeScript setup in this template in our guide on ["Using TypeScript"](https://docs.expo.dev/guides/typescript/)
+# Start the Expo development server
+yarn ios     # For iOS Simulator
+# OR
+yarn android # For Android Emulator
+```
 
-## Learn more
+## Documentation
 
-To learn more about developing your project with Expo, look at the following resources:
+For a deeper dive into how this app is built, check out the following docs:
+- [ARCHITECTURE.md](./ARCHITECTURE.md) - Learn about the app structure, data models, and Edge Functions.
+- [CONTRIBUTING.md](./CONTRIBUTING.md) - Guidelines on how to add features, handle migrations, and test.
 
-- [Expo documentation](https://docs.expo.dev/): Learn fundamentals, or go into advanced topics with our [guides](https://docs.expo.dev/guides).
-- [Learn Expo tutorial](https://docs.expo.dev/tutorial/introduction/): Follow a step-by-step tutorial where you'll create a project that runs on Android, iOS, and the web.
-
-## Join the community
-
-Join our community of developers creating universal apps.
-
-- [Expo on GitHub](https://github.com/expo/expo): View our open source platform and contribute.
-- [Discord community](https://chat.expo.dev): Chat with Expo users and ask questions.
+## Environment Variables
+When moving to production or testing AI locally, you'll need to set the following in your Supabase Edge Function environment:
+- `YOUTUBE_API_KEY`: Your YouTube Data API v3 key.
+- `OPENAI_API_KEY`: Your OpenAI API key for suggestions.
